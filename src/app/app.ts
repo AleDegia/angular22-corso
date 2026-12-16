@@ -1,12 +1,24 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { UserCard } from './user-card/user-card';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [UserCard],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('my-first-app');
+  name = 'Brusco';
+  likeCount = 0;
+  user1 = { name: 'Mario Rossi', role: 'Frontend Developer', bio: 'Ama Angular.' };
+  user2 = { name: 'Giulia Bianchi', role: 'Designer', bio: 'Ama i colori.' };
+  message = '';
+
+  onLikePadre() {
+    this.likeCount++;
+  }
+
+  onFollowed(name: string) {
+    this.message = 'You are now following ' + name;
+  }
 }
