@@ -8,3 +8,8 @@
         Member since 2021
     </app-user-card>
 </div>
+<input (input)="onInput($event)" [value]="typed">
+<p> You typed: {{typed}}</p>
+<button (click)="onFill()">Fill name</button>
+<button (click)="onClear()">Clear</button>
+<!-- <button (click)="campoNome.focus()">Focus</button> -->
